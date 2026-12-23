@@ -1,50 +1,58 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Create Student</title>
-</head>
-<body>
+@extends('layouts.app')
 
-    <h1>Add New Student</h1>
+@section('title', 'Create Student')
 
-    @if($errors->any())
-<div>
-    <h3>Please fix the following errors:</h3>
-    <ul>
-        @foreach($errors->all() as $error)
-            <li>{{ $error }}</li>
-        @endforeach
-    </ul>
-</div>
-@endif
+@section('content')
+    <div class="mx-auto w-full max-w-2xl rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
 
-    <form action="/student" method="POST">
-        @csrf
+        <h1 class="mb-6 text-2xl font-bold text-gray-900">Create Student</h1>
 
-        <label>Name:</label>
-        <input type="text" name="name" value="{{ old('name') }}">
-        <br><br>
+        @include('partials.errors')
 
-        <label>Email:</label>
-        <input type="email" name="email" value="{{ old('email') }}">
-        <br><br>
+        <form action="{{ route('students.store') }}" method="POST">
+            @csrf
 
-        <label>Phone:</label>
-        <input type="text" name="phone" value="{{ old('phone') }}">
-        <br><br>
+            <div class="mb-4">
+                <label for="name" class="mb-1 block text-sm font-medium text-gray-700">Name</label>
+                <input type="text" id="name" name="name" value="{{ old('name') }}"
+                    class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500">
+            </div>
 
-        <label>Address:</label>
-        <textarea name="address">{{ old('address') }}</textarea>
-        <br><br>
+            <div class="mb-4">
+                <label for="email" class="mb-1 block text-sm font-medium text-gray-700">Email</label>
+                <input type="email" id="email" name="email" value="{{ old('email') }}"
+                    class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500">
+            </div>
 
-        <label>Date of Birth:</label>
-        <input type="date" name="date_of_birth" value="{{ old('date_of_birth') }}">
-        <br><br>
+            <div class="mb-4">
+                <label for="phone" class="mb-1 block text-sm font-medium text-gray-700">Phone</label>
+                <input type="text" id="phone" name="phone" value="{{ old('phone') }}"
+                    class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500">
+            </div>
 
-        <button type="submit">Save Student</button>
-    </form>
+            <div class="mb-4">
+                <label for="address" class="mb-1 block text-sm font-medium text-gray-700">Address</label>
+                <textarea id="address" name="address"
+                    class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500">{{ old('address') }}</textarea>
+            </div>
 
-    <a href="/students">Back to Students</a>
+            <div class="mb-6">
+                <label for="date_of_birth" class="mb-1 block text-sm font-medium text-gray-700">Date of Birth</label>
+                <input type="date" id="date_of_birth" name="date_of_birth" value="{{ old('date_of_birth') }}"
+                    class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500">
+            </div>
 
-</body>
-</html>
+            <div class="flex flex-col gap-3 sm:flex-row">
+                <button type="submit"
+                    class="rounded-md bg-blue-600 px-5 py-2 text-white hover:bg-blue-700">
+                    Create Student
+                </button>
+
+                <a href="{{ route('students.index') }}"
+                    class="rounded-md bg-gray-200 px-5 py-2 text-center text-gray-700 hover:bg-gray-300">
+                    Back to Students
+                </a>
+            </div>
+        </form>
+    </div>
+@endsection
